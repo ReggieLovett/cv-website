@@ -17,13 +17,9 @@ import styles from './work-gallery.module.css';
  * what it is made with.
  *
  * ---- Layout ----
- * The newest project leads as one full-width card: the list is in date order,
- * so the first card is the latest work, and that is the one a visitor should
- * meet first. Its screenshot runs the full width and its story sits in two
- * columns beneath (a container query, so it follows the card's width, not the
- * window's). The rest share a two-column grid of identical cards, so nothing
- * below the lead claims more attention than another. When the grid would
- * strand a single card on its last row, that card spans the row instead.
+ * One grid of identical cards, every project the same size: they are equals,
+ * and none should claim more room than another. The list is in date order, so
+ * the newest comes first, marked "Latest" rather than made bigger.
  *
  * ---- Facts ----
  * Dates, roles and highlights come from each project's git history, README
@@ -75,9 +71,6 @@ export function Gallery({
   entries: WorkEntry[];
 }) {
   const [open, setOpen] = useState<number | null>(null);
-  const [lead, ...rest] = entries;
-  // An odd remainder would strand the last card; it takes the wide layout.
-  const lastIsWide = rest.length % 2 === 1;
 
   // The whole set is browsable from whichever screenshot was opened.
   const lightboxItems: LightboxItem[] = entries.map((entry) => ({
@@ -98,19 +91,11 @@ export function Gallery({
         viewport={viewport}
         className={`mt-14 md:mt-20 ${styles.grid}`}
       >
-        {lead ? (
-          <motion.li variants={riseInTight} className={styles.wide}>
-            <Project entry={lead} wide latest onOpen={() => setOpen(0)} />
+        {entries.map((entry, i) => (
+          <motion.li key={entry.id} variants={riseInTight}>
+            <Project entry={entry} latest={i === 0} onOpen={() => setOpen(i)} />
           </motion.li>
-        ) : null}
-        {rest.map((entry, i) => {
-          const wide = lastIsWide && i === rest.length - 1;
-          return (
-            <motion.li key={entry.id} variants={riseInTight} className={wide ? styles.wide : undefined}>
-              <Project entry={entry} wide={wide} onOpen={() => setOpen(i + 1)} />
-            </motion.li>
-          );
-        })}
+        ))}
       </motion.ul>
 
       {open !== null && (
@@ -122,12 +107,10 @@ export function Gallery({
 
 function Project({
   entry,
-  wide = false,
   latest = false,
   onOpen,
 }: {
   entry: WorkEntry;
-  wide?: boolean;
   latest?: boolean;
   onOpen: () => void;
 }) {
@@ -164,7 +147,7 @@ function Project({
             src={entry.image}
             alt={entry.alt}
             fill
-            sizes={wide ? '(max-width: 1024px) 92vw, 70vw' : '(max-width: 640px) 92vw, 46vw'}
+            sizes="(max-width: 640px) 92vw, 46vw"
             className="object-cover object-top"
             priority={latest}
           />
