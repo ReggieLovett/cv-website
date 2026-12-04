@@ -48,9 +48,16 @@ test('the requested Pokémon wait in the PC Boxes, Gen 6–9 picks with the Zeld
   const box = (persona) => TEAMS[persona].slice(PARTY_SIZE).map(({ species }) => species);
   assert.deepEqual(box('portfolio').sort(), [
     'articuno', 'darkrai', 'darmanitan', 'feraligatr', 'gallade', 'groudon', 'haxorus', 'kyogre',
-    'latias', 'metagross', 'milotic', 'rayquaza', 'reshiram', 'sceptile', 'swampert', 'zekrom',
+    'latias', 'metagross', 'milotic', 'rayquaza', 'regigigas', 'reshiram', 'sceptile', 'swampert', 'zekrom',
   ]);
-  assert.deepEqual(box('zelda').sort(), ['corviknight', 'koraidon', 'skeledirge', 'slitherwing', 'tinkaton']);
+  assert.deepEqual(box('zelda').sort(), ['corviknight', 'koraidon', 'lunala', 'skeledirge', 'slitherwing', 'solgaleo', 'tinkaton']);
+  // The legends of the sun and moon, and the colossal one who moved the continents.
+  assert.equal(resolveMember(TEAMS.zelda, slotOf('zelda', 'solgaleo')).moves[0].name, 'Sunsteel Strike');
+  assert.equal(resolveMember(TEAMS.zelda, slotOf('zelda', 'lunala')).moves[0].name, 'Moongeist Beam');
+  const regigigas = resolveMember(TEAMS.portfolio, slotOf('portfolio', 'regigigas'));
+  assert.equal(regigigas.entry.ability, 'Slow Start');
+  assert.equal(formText(regigigas.entry.text[0], regigigas.name), "Regigigas can't get it going!");
+  assert.equal(regigigas.landing, 'heavy', 'Regigigas weighs 420 kg');
   for (const species of ['sceptile', 'swampert', 'rayquaza', 'metagross', 'gallade', 'latias']) assert.ok(POKEDEX[species].mega, `${species} Mega Evolves`);
   for (const species of ['groudon', 'kyogre']) {
     assert.equal(POKEDEX[species].form.kind, 'primal');

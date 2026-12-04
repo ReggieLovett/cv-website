@@ -155,6 +155,15 @@ export const MOVES = {
   'Nasty Plot': { type: 'dark', category: 'status', motion: 'boost', fx: ['aura', 'rise'], color: '150 90 200', after: ["{name}'s Sp. Atk sharply rose!"] },
   'Mist Ball': { type: 'psychic', category: 'special', motion: 'cast', fx: ['charge', 'orb'], color: '255 200 230' },
   'Draco Meteor': { type: 'dragon', category: 'special', motion: 'cast', fx: ['rocks', 'impact'], color: '150 110 255', tint: '20 0 40' },
+  // Solgaleo raises a blazing sun and crashes in wrapped in its light; Lunala
+  // calls up a full moon and fires its beam across a darkened field.
+  'Sunsteel Strike': { type: 'steel', category: 'physical', motion: 'dash', fx: ['moon', 'cloak', 'impact'], color: '255 206 84', tint: '58 36 0' },
+  'Morning Sun': { type: 'normal', category: 'status', motion: 'boost', fx: ['moon', 'sparkles'], color: '255 214 110', after: ['{name} regained health!'] },
+  'Moongeist Beam': { type: 'ghost', category: 'special', motion: 'cast', fx: ['moon', 'charge', 'stream'], color: '176 120 255', tint: BLACK },
+  'Moonblast': { type: 'fairy', category: 'special', motion: 'cast', fx: ['moon', 'orb', 'impact'], color: '255 176 222', tint: '24 8 40' },
+  'Crush Grip': { type: 'normal', category: 'physical', motion: 'lunge', fx: ['rings-in', 'impact'], color: '255 255 255' },
+  'Heavy Slam': { type: 'steel', category: 'physical', motion: 'stomp', fx: ['quake', 'impact'], color: '222 228 242' },
+  'Thunder Punch': { type: 'electric', category: 'physical', motion: 'lunge', fx: ['impact', 'bolt'] },
 } satisfies Record<string, Move>;
 
 export type MoveName = keyof typeof MOVES;
@@ -317,6 +326,12 @@ export const POKEDEX = {
   'slitherwing': { name: 'Slither Wing', weight: 92, types: ['bug', 'fighting'], moves: ['First Impression', 'Close Combat', 'Leech Life', 'Wild Charge'], still: true, locomotion: 'walk' },
   'corviknight': { name: 'Corviknight', weight: 75, types: ['flying', 'steel'], moves: ['Brave Bird', 'Body Press', 'Iron Head', 'Bulk Up'], locomotion: 'fly' },
   'tinkaton': { name: 'Tinkaton', weight: 112.8, types: ['fairy', 'steel'], moves: ['Gigaton Hammer', 'Play Rough', 'Knock Off', 'Swords Dance'], still: true, locomotion: 'walk' },
+  'regigigas': {
+    name: 'Regigigas', weight: 420, types: ['normal'], moves: ['Crush Grip', 'Heavy Slam', 'Ice Punch', 'Thunder Punch'], locomotion: 'walk',
+    entry: { ability: 'Slow Start', text: ["{name} can't get it going!"] },
+  },
+  'solgaleo': { name: 'Solgaleo', weight: 230, types: ['psychic', 'steel'], moves: ['Sunsteel Strike', 'Zen Headbutt', 'Flare Blitz', 'Morning Sun'], locomotion: 'run' },
+  'lunala': { name: 'Lunala', weight: 120, types: ['psychic', 'ghost'], moves: ['Moongeist Beam', 'Moonblast', 'Psychic', 'Moonlight'], locomotion: 'fly' },
 } satisfies Record<string, Species>;
 
 export type SpeciesId = keyof typeof POKEDEX;
@@ -357,6 +372,7 @@ export const TEAMS: Record<ChatPersona, TeamSlot[]> = {
     { species: 'darmanitan' },
     { species: 'feraligatr' },
     { species: 'milotic' },
+    { species: 'regigigas' },
   ],
   zelda: [
     { species: 'aegislash' },
@@ -366,6 +382,8 @@ export const TEAMS: Record<ChatPersona, TeamSlot[]> = {
     { species: 'talonflame' },
     { species: 'zacian' },
     // PC Box
+    { species: 'solgaleo' },
+    { species: 'lunala' },
     { species: 'koraidon' },
     { species: 'skeledirge' },
     { species: 'tinkaton' },
